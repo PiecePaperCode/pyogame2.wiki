@@ -18,7 +18,8 @@ for id in empire.get_planet_ids():
     deuterium = empire.get_resources(id).deuterium
     offers = int(deuterium / 1000000)
     for offer in range(offers):
-        if empire.submit_marketplace(resources(deuterium=1000000), resources(crystal=1500000), id):
+        if empire.submit_marketplace(resources(deuterium=1000000), 
+                                     resources(crystal=1500000), id):
             continue
         else:
             print('Market offer failed')
