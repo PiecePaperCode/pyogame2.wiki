@@ -47,3 +47,5 @@ for id in empire.get_planet_ids():
     else:
         empire.build(buildings.solar_plant, id)
 ```
+
+
