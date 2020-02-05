@@ -42,7 +42,7 @@ for id in empire.get_planet_ids():
     res = empire.get_resources(id)
     if supply.crystal_mine.is_possible:
         empire.build(buildings.crystal_mine, id)
-    if resources.energy < 0 and not supply.solar_plant.is_possible:
+    if res.energy < 0 and not supply.solar_plant.is_possible:
         empire.build(buildings.solar_satellite(100), id)
     else:
         empire.build(buildings.solar_plant, id)
