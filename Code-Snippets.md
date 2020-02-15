@@ -48,4 +48,38 @@ for id in empire.get_planet_ids():
         empire.build(buildings.solar_plant, id)
 ```
 
+### build defences routine
+```python
+defence = empire.get_defences(id)
+multiplier = 50
+rocket_launcher = 1000 * multiplier
+laser_cannon_light = 500 * multiplier
+laser_cannon_heavy = 100 * multiplier
+gauss_cannon = 20 * multiplier
+plasma_cannon = 10 * multiplier
+ion_cannon = 40 * multiplier
+
+if defence.shield_dome_small is 0 or defence.shield_dome_large is 0:
+    empire.build(buildings.shield_dome_large(1), id)
+    empire.build(buildings.shield_dome_small(1), id)
+
+elif defence.rocket_launcher < rocket_launcher:
+    empire.build(buildings.rocket_launcher(rocket_launcher), id)
+
+elif defence.laser_cannon_light < laser_cannon_light:
+    empire.build(buildings.laser_cannon_light(laser_cannon_light), id)
+
+elif defence.laser_cannon_heavy < laser_cannon_heavy:
+    empire.build(buildings.laser_cannon_heavy(laser_cannon_heavy), id)
+
+elif defence.gauss_cannon < gauss_cannon:
+    empire.build(buildings.gauss_cannon(gauss_cannon), id)
+
+elif defence.plasma_cannon < plasma_cannon:
+    empire.build(buildings.plasma_cannon(plasma_cannon), id)
+
+elif defence.ion_cannon < ion_cannon:
+    empire.build(buildings.ion_cannon(ion_cannon), id)                  
+```
+
 
