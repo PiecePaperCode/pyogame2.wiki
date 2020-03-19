@@ -12,6 +12,28 @@ while fleetcap < 10:
             fleetcap += 1
 ```
 
+### Send a Probe to Spy other Players
+```python
+# Send a Spyprobe to a random Player
+send_fleet = False
+while not send_fleet:
+    for planet in empire.get_galaxy(coordinates(randint(1,6), randint(1, 499))):
+        if empire.send_fleet(mission.spy, id, planet.coordinates, [ships.espionage_probe(1)]):
+            send_fleet = True
+            break
+
+# Wait till Spyprobe arrives
+for fleet in empire.get_fleet():
+    if fleet.mission == mission.spy:
+        while datetime.now() < fleet.arrival:
+            continue
+
+# Print out Spyreport
+for spyreport in empire.get_spyreport():
+    print(spyreport.list)
+
+```
+
 ### Sell your deuterium on the market by 1M at peace for 1,5M
 ```python
 for id in empire.get_planet_ids():
