@@ -1,13 +1,13 @@
 ### Scan and attack longinactive players
 assuming longinactive players have no defence
 ```python
-fleetcap = 10 - len(empire.get_fleet()) 
+fleetcap = 10 - len(empire.fleet())
 while fleetcap < 10:
-    for planet in empire.get_galaxy(coordinates(randint(1,6), randint(1,499))):
-        if planet.status == status.longinactive:
+    for planet in empire.galaxy(coordinates(1, 1)):
+        if status.inactive in planet.status:
             empire.send_fleet(mission=mission.attack,
-                              id= empire.get_id_by_planet_name('Main_Planet'),
-                              where=planet.coordinates,
+                              id=empire.id_by_planet_name('MAIN_PLANET'),
+                              where=coordinates(1, 1, planet.position),
                               ships=[ships.large_transporter(25), ships.cruiser(1)])
             fleetcap += 1
 ```
@@ -17,27 +17,26 @@ while fleetcap < 10:
 # Send a Spyprobe to a random Player
 send_fleet = False
 while not send_fleet:
-    for planet in empire.get_galaxy(coordinates(randint(1,6), randint(1, 499))):
-        if empire.send_fleet(mission.spy, id, planet.coordinates, [ships.espionage_probe(1)]):
+    for planet in empire.galaxy(coordinates(randint(1,6), randint(1, 499))):
+        if empire.send_fleet(mission.spy, id, planet.position, [ships.espionage_probe(1)]):
             send_fleet = True
             break
 
 # Wait till Spyprobe arrives
-for fleet in empire.get_fleet():
+for fleet in empire.fleet():
     if fleet.mission == mission.spy:
         while datetime.now() < fleet.arrival:
             continue
 
 # Print out Spyreport
-for spyreport in empire.get_spyreport():
+for spyreport in empire.spyreports():
     print(spyreport.list)
-
 ```
 
 ### Sell your deuterium on the market by 1M at peace for 1,5M
 ```python
-for id in empire.get_planet_ids():
-    deuterium = empire.get_resources(id).deuterium
+for id in empire.planet_ids():
+    deuterium = empire.resources(id).deuterium
     offers = int(deuterium / 1000000)
     for offer in range(offers):
         if empire.submit_marketplace(resources(deuterium=1000000), 
@@ -51,7 +50,7 @@ empire.collect_marketplace()
 ```python
 for expedition in range(4):
     empire.send_fleet(mission=mission.expedition,
-                      id=empire.get_id_by_planet_name('Main_Planet'),
+                      id=empire.id_by_planet_name('Main_Planet'),
                       where=coordinates(randint(1, 6), randint(1, 499), 16),
                       ships=[ships.explorer(100), ships.large_transporter(200)],
                       holdingtime=1)
@@ -59,9 +58,9 @@ for expedition in range(4):
 
 ### build mines routine
 ```python
-for id in empire.get_planet_ids():
-    supply = empire.get_supply(id)
-    res = empire.get_resources(id)
+for id in empire.planet_ids():
+    supply = empire.supply(id)
+    res = empire.resources(id)
     if supply.crystal_mine.is_possible:
         empire.build(buildings.crystal_mine, id)
     if res.energy < 0 and not supply.solar_plant.is_possible:
@@ -72,7 +71,7 @@ for id in empire.get_planet_ids():
 
 ### build defences routine
 ```python
-defence = empire.get_defences(id)
+defence = empire.defences(id)
 multiplier = 50
 rocket_launcher = 1000 * multiplier
 laser_cannon_light = 500 * multiplier
